@@ -242,6 +242,10 @@ export class Webhook {
       );
 
       setTimeout(() => {
+        if(res.headersSent) {
+          return;
+        }
+        
         req.destroy();
         res.status(408).json({ error: "Request timed out" });
 
