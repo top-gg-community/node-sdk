@@ -234,7 +234,7 @@ export class Webhook {
               `[WARNING] Unable to parse Top.gg webhook payload. Please report this bug to the SDK maintainers.\nCause: ${err.stack || err.message || err}\n--- BEGIN BODY DUMP ---\n${bodyString}\n--- END BODY DUMP ---`,
             );
 
-            res.sendStatus(204);
+            res.status(204);
 
             return resolve(false);
           }
